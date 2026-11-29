@@ -47,3 +47,7 @@
 #pagebreak()
 
 #include "chapters/05.typ"
+
+#pagebreak()
+
+#include "chapters/06.typ"
