@@ -1,5 +1,6 @@
 // In settings.json
 {
+  "soft_wrap": "editor_width",
   "lsp": {
     "tinymist": {
       "initialization_options": {
@@ -23,13 +24,6 @@
 
         "projectResolution": "lockDatabase",
       },
-    },
-  },
-
-  "languages": {
-    "Typst": {
-      // Disable soft wrap
-      "soft_wrap": "none",
     },
   },
 }
