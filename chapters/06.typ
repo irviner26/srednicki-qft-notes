@@ -149,7 +149,53 @@ where constant $C$ can be absorbed into the normalization for path integral.
 
 Suppose that $H = H_0 + H_1$ where $H_1$ is the perturbing hamiltonian.
 $
-  braket(0)_(f, h) & = integral ddp(p) ddp(q) exp(i integral_(- infinity)^(infinity) dd(t) (p dot(q) - H_0(p, q) - H_1(p, q) + f q + h p)) \
-  & = exp(- i integral dd(t) H_(1)(1/i fd(, h(t)), 1/i fd(, f(t)))) \
-  & quad times integral ddp(p) ddp(q) exp(i integral_(- infinity)^(infinity) dd(t) (p dot(q) - H_0(p, q) + f q + h p))
+  braket(0)_(f, h) & = integral ddp(p) ddp(q) exp(i integral_(- infinity)^(infinity) dd(t) (p dot(q) - H_0(p, q) - H_1(p, q) + f q + h p)) "."
+$
+We can examine the functional derivatives of only the exponential.
+$
+  F = exp(i integral_(- infinity)^(infinity) dd(t') (p dot(q) - H_0 + f q + h p)) comma
+$
+so,
+$
+   1/i fd(F, h(t)) & = {integral_(- infinity)^(infinity) dd(t') delta(t' - t) p(t')} F \
+  1/i fd(, h(t)) F & = p(t) F quad arrow.double quad 1/i fd(, h(t)) = p(t) \
+  1/i fd(, f(t)) F & = q(t) F quad arrow.double quad 1/i fd(, f(t)) = q(t)"."
+$
+We then can rewrite perturbed transition amplitude as
+$
+  braket(0)_(f, h) & = exp(-i integral dd(t) H_(1)(1/i fd(, h(t)), 1/i fd(, f(t)))) \
+  & quad times integral ddp(p) ddp(q) exp(i integral_(- infinity)^(infinity) dd(t) (p dot(q) - H_0(p, q) + f q + h p))"."
+$
+
+If perturbation hamiltonian only depends on $q$ and unperturbed hamiltonian only depends on $p^2$,
+$
+  braket(0)_(f) & = exp(-i integral dd(t) L_(1)(1/i fd(, f(t)))) integral ddp(q) exp(i integral_(- infinity)^(infinity) dd(t) (L_(0)(q, dot(q))+ f q)) "."
+$
+
+Let us say that we have a classical hamiltonian that depends on both $p$ and $q$ in the form of
+$
+  H(p, q) = p q^2"."
+$
+By Weyl quantization,
+$
+  H(P, Q) & = integral dd(x)/(2 pi) dd(k)/(2 pi) dd(p) dd(q) e^(i x P + i k Q) e^(- i x p - i k q) H(p, q)"."
+$
+Then by using Campbell-Baker-Hausdorf formula, we can expand the exponential prefactor containing operators $P$ and $Q$
+$
+  exp(i x P + i k Q) & = exp(i x P) exp(i k Q) exp(-1/2 commute(i x P, i k Q)) \
+                     & = exp(i x P) exp(i k Q) exp(frac(x k, 2) commute(P, Q)) \
+                     & = exp(i x P) exp(i k Q) exp(- frac(i x k, 2)) "."
+$
+Going back to Weyl integral,
+$
+  H(P, Q) & = integral dd(x)/(2 pi) dd(k)/(2 pi) dd(p) dd(q) e^(i x P) e^(i k Q) e^(- frac(i x k, 2)) e^(- i x p - i k q) (p q^2) \
+  & = integral dd(k)/(2 pi) dd(p) dd(q) {dd(x)/(2 pi) e^(i x (P - k/2 - p))} e^(i k (Q - q)) (p q^2) \
+  & = integral dd(k)/(2 pi) dd(p) dd(q) delta((P - k/2) - p) e^(i k (Q - q)) (p q^2) \
+  & = integral dd(k)/(2 pi) dd(q) e^(i k (Q - q)) ((P - k/2) q^2) \
+  & = integral dd(k)/(2 pi) dd(q) e^(i k (Q - q)) (P q^2) - integral dd(k)/(2 pi) dd(q) e^(i k (Q - q)) (k/2 q^2) \
+  & = integral dd(q) delta(Q - q) (P q^2) - integral dd(q) frac(q^2, 2) integral dd(k)/(2 pi) k e^(i k (Q - q)) \
+  & = P Q^2 - i integral dd(q) q^2/2 delta'(Q - q) \
+  & = P Q^2 + i Q \
+  & = P Q^2 + (frac(Q^2 P, 2) - frac(P Q^2, 2)) \
+  & = 1/2 (P Q^2 + Q^2 P)"."
 $
